@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ace's Guide — For Arthur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --brown: #6b4c35;
+    --dark-brown: #3d2b1f;
+    --amber: #c8843a;
+    --light-amber: #e8c99a;
+    --green: #4a6741;
+    --red: #8b2e2e;
+    --light-red: #f5e8e8;
+    --light-green: #e8f0e7;
+    --card-shadow: 0 2px 20px rgba(61,43,31,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark-brown);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark-brown);
+    padding: 52px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(200,132,58,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(200,132,58,0.1) 0%, transparent 50%);
+  }
+  .paw-bg {
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.04;
+    top: -20px;
+    right: -10px;
+    transform: rotate(20deg);
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light-amber);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 10vw, 72px);
+    color: var(--warm-white);
+    line-height: 1;
+    position: relative;
+  }
+  .hero h1 em {
+    color: var(--amber);
+    font-style: italic;
+  }
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--light-amber);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+  .dates-badge {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(200,132,58,0.2);
+    border: 1px solid rgba(200,132,58,0.4);
+    color: var(--light-amber);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    position: relative;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .ace-photo-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 200px;
+  }
+  .ace-photo-row img {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .ace-photo-trio {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 220px;
+  }
+  .ace-photo-trio img {
+    flex: 1;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-amber);
+    opacity: 0.5;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(200,132,58,0.1);
+  }
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--dark-brown);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h2 .icon {
+    font-size: 20px;
+  }
+
+  /* MEAL CARDS */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .meal-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    border-left: 3px solid var(--amber);
+  }
+  .meal-card .meal-time {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .meal-card .meal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .meal-card .meal-note {
+    font-size: 12px;
+    color: var(--brown);
+    opacity: 0.8;
+  }
+
+  /* STEPS */
+  .steps {
+    counter-reset: step;
+    list-style: none;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(200,132,58,0.1);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step);
+    min-width: 26px;
+    height: 26px;
+    background: var(--amber);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* WALK SCHEDULE */
+  .walk-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(200,132,58,0.1);
+    font-size: 14px;
+  }
+  .walk-row:last-child { border-bottom: none; }
+  .walk-icon {
+    font-size: 22px;
+    width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .walk-label {
+    font-weight: 500;
+    color: var(--dark-brown);
+    margin-bottom: 2px;
+  }
+  .walk-note {
+    font-size: 12px;
+    color: var(--brown);
+    opacity: 0.8;
+  }
+
+  /* TREAT PILL */
+  .treat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .pill {
+    background: var(--light-green);
+    color: var(--green);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid rgba(74,103,65,0.2);
+  }
+  .pill-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  /* WARNING CARD */
+  .warning-card {
+    background: var(--light-red);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(139,46,46,0.15);
+    box-shadow: var(--card-shadow);
+  }
+  .warning-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* POISON LIST */
+  .poison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .poison-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--red);
+  }
+  .poison-item::before {
+    content: '✕';
+    font-size: 11px;
+    color: white;
+    background: var(--red);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* BEHAVIOR WARNING */
+  .behavior-box {
+    background: rgba(139,46,46,0.07);
+    border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .behavior-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--red);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  /* VET CARDS */
+  .vet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .vet-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .vet-card.emergency {
+    border: 2px solid var(--red);
+    background: var(--light-red);
+  }
+  .vet-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .vet-card.emergency .vet-label { color: var(--red); }
+  .vet-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .vet-address {
+    font-size: 12px;
+    color: var(--brown);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 13px;
+    color: var(--brown);
+    opacity: 0.7;
+  }
+  .footer span { font-style: italic; }
+
+  @media (max-width: 420px) {
+    .meal-grid, .poison-grid, .vet-grid { grid-template-columns: 1fr; }
+    .ace-photo-row { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="paw-bg">🐾</div>
+  <p class="hero-eyebrow">House + Dog Sitting Guide</p>
+  <h1>Hey <em>Arthur,</em><br>meet Ace.</h1>
+  <p class="hero-sub">Everything you need for a great week together.</p>
+  <div class="dates-badge">📅 Monday–Thursday &nbsp;·&nbsp; May 12–15, 2025</div>
+</div>
+
+<div class="container">
+
+  <!-- ARTHUR + ACE PHOTOS -->
+  <div class="ace-photo-row">
+    <img src="IMG_0350.jpeg" alt="Arthur and Ace on the couch" style="object-position: center 20%;">
+    <img src="IMG_0349.jpeg" alt="Arthur and Ace hanging out" style="object-position: center 15%;">
+  </div>
+
+  <!-- FEEDING -->
+  <p class="section-label">Feeding</p>
+  <div class="card">
+    <h2><span class="icon">🍖</span> Feeding Schedule</h2>
+    <div class="meal-grid">
+      <div class="meal-card">
+        <div class="meal-time">Morning</div>
+        <div class="meal-name">Walk first</div>
+        <div class="meal-note">Feed 15–20 min after the walk</div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Evening</div>
+        <div class="meal-name">Walk first</div>
+        <div class="meal-note">Feed when you're having dinner</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:4px;">How to Prepare</div>
+    <ol class="steps">
+      <li>Put <strong>0.5 lb of Raw Dynamic</strong> into the shallow ceramic bowl.</li>
+      <li>Microwave on the <strong>defrost setting for 0.5 lb</strong> until thawed — not hot, just room temp.</li>
+      <li>Top with <strong>cooked chicken</strong> from the fridge — spoon some on top.</li>
+      <li>Serve in the same ceramic bowl — no need to transfer.</li>
+      <li>Give him a <strong>fiber chewable</strong> with his meal — they're next to his food.</li>
+      <li><strong>Wash his water bowl daily</strong> and keep it filled fresh.</li>
+    </ol>
+  </div>
+
+  <!-- WALKS -->
+  <p class="section-label">Exercise</p>
+  <div class="card">
+    <h2><span class="icon">🦮</span> Daily Walks</h2>
+    <div class="walk-row">
+      <div class="walk-icon">🌅</div>
+      <div>
+        <div class="walk-label">Morning — Short bathroom break</div>
+        <div class="walk-note">Right when you wake up. Quick out and back, just enough for him to go.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">☀️</div>
+      <div>
+        <div class="walk-label">Morning — Long walk</div>
+        <div class="walk-note">Before noon. 20–30+ min. Feed him 15–20 min after you're back.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">🌇</div>
+      <div>
+        <div class="walk-label">Evening Walk — Long</div>
+        <div class="walk-note">20–30+ min. Feed him when you sit down for dinner.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">💧</div>
+      <div>
+        <div class="walk-label">Bathroom Breaks — 1 to 2x</div>
+        <div class="walk-note">Quick mid-day trips. Just out and back.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">🚪</div>
+      <div>
+        <div class="walk-label">Door Routine — Every time</div>
+        <div class="walk-note">Make him sit and stay before walking through any door. Wait for calm, then release. It resets his brain and gets him listening to you before the walk starts.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">🛹</div>
+      <div>
+        <div class="walk-label">Skateboards</div>
+        <div class="walk-note">He will lunge at them — hard. Tighten up the leash and move wide if you see one coming. Don't let him get close.</div>
+      </div>
+    </div>
+    <div class="walk-row">
+      <div class="walk-icon">🐕</div>
+      <div>
+        <div class="walk-label">Other Dogs</div>
+        <div class="walk-note">Skip greetings as a precaution — most other dogs aren't well behaved. Just keep moving, no need to make a big detour.</div>
+      </div>
+    </div>
+    <div class="walk-row" style="background: rgba(200,132,58,0.07); border-radius: 10px; padding: 12px; margin-top:4px;">
+      <div class="walk-icon">🎒</div>
+      <div>
+        <div class="walk-label">Supplies Location</div>
+        <div class="walk-note">Leashes and doggie bags are in the baskets <strong>behind the entryway closet door</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TREATS -->
+  <p class="section-label">Treats</p>
+  <div class="card">
+    <h2><span class="icon">🦴</span> Acceptable Treats</h2>
+    <p style="font-size:14px; margin-bottom:10px;">Check the <strong>treat cabinet</strong> — anything in there is fair game. Look for simple, minimal-ingredient treats:</p>
+    <div class="treat-pills">
+      <span class="pill">Dry Liver</span>
+      <span class="pill">Dried Lung</span>
+      <span class="pill">Chicken Feet</span>
+      <span class="pill">Single-ingredient treats</span>
+    </div>
+    <p class="pill-note">Rule of thumb: if the ingredient list is 1–3 items and it's a protein, it's fine.</p>
+  </div>
+
+  <!-- WARNINGS -->
+  <p class="section-label">Important</p>
+  <div class="warning-card">
+    <h2><span class="icon">⚠️</span> Handling Ace</h2>
+
+    <div class="behavior-box">
+      <strong>🚫 Don't grab things he's fixated on</strong>
+      If Ace has something in his mouth or is locked onto an object, do not reach in and grab it directly. He can snap when startled or guarding.
+    </div>
+    <div class="behavior-box" style="margin-top:10px;">
+      <strong>✅ Lure with a treat instead</strong>
+      Hold a treat near his nose and trade him for it. He'll drop almost anything for food. Stay calm, no sudden movements.
+    </div>
+    <div class="behavior-box" style="margin-top:10px;">
+      <strong>🦮 Leave the leash on him inside</strong>
+      Keep his leash on while he's in the apartment. It gives you something to grab if you need to redirect him quickly — way easier than trying to catch him.
+    </div>
+    <div class="behavior-box" style="margin-top:10px;">
+      <strong>🎉 Tug play with the leash</strong>
+      When he gets excited — especially in hallways — he likes to grab the leash and play tug. This is normal and fine. Just don't let it spiral into chaos before a walk.
+    </div>
+  </div>
+
+  <!-- TOXIC FOODS -->
+  <div class="warning-card">
+    <h2><span class="icon">☠️</span> Never Feed These</h2>
+    <div class="poison-grid">
+      <div class="poison-item">Grapes & Raisins</div>
+      <div class="poison-item">Onions & Garlic</div>
+      <div class="poison-item">Chocolate</div>
+      <div class="poison-item">Xylitol (sugar-free)</div>
+      <div class="poison-item">Macadamia Nuts</div>
+      <div class="poison-item">Avocado</div>
+      <div class="poison-item">Alcohol</div>
+      <div class="poison-item">Cooked Bones</div>
+    </div>
+    <p style="font-size:13px; color: var(--red); opacity:0.85;">When in doubt, don't give it. Stick to his food and the treat cabinet.</p>
+  </div>
+
+  <!-- VETS -->
+  <p class="section-label">Medical</p>
+  <div class="card">
+    <h2><span class="icon">🏥</span> Vet Info</h2>
+    <div class="vet-grid">
+      <div class="vet-card">
+        <div class="vet-label">Regular Vet</div>
+        <div class="vet-name">Greenpoint Veterinary Care</div>
+        <div class="vet-address">211 McGuinness Blvd<br>Brooklyn, NY 11222<br><br>Dr. Austin Stein</div>
+      </div>
+      <div class="vet-card emergency">
+        <div class="vet-label">🚨 Emergency</div>
+        <div class="vet-name">VEG ER for Pets</div>
+        <div class="vet-address">87 Kent Ave<br>Brooklyn, NY 11249<br><br>Open 24/7</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORE PHOTOS -->
+  <div class="ace-photo-trio">
+    <img src="IMG_9169.jpeg" alt="Ace hanging with the crew" style="object-position: center 30%;">
+    <img src="IMG_0266.jpeg" alt="Ace in the snow" style="object-position: center top;">
+    <img src="IMG_0277.jpeg" alt="Ace on the rug" style="object-position: center 20%;">
+  </div>
+
+  <div class="footer">
+    Thanks for looking after him, Arthur 🐾<br>
+    <span>Ace is lucky to have you this week.</span>
+  </div>
+
+</div>
+</body>
+</html>
